@@ -2,7 +2,7 @@
   "id": "muertes-show-art",
   "title": "Muerte's Show Art",
   "description": "Configurable token and portrait shortcuts, hover art, and GM art sharing for Pathfinder, Starfinder, and other Foundry systems.",
-  "version": "14.0.3",
+  "version": "14.0.4",
   "authors": [
     {
       "name": "Muerte"
@@ -25,5 +25,5 @@
   "changelog": "CHANGELOG.md",
   "url": "https://github.com/muerte0666/muertes-show-art",
   "manifest": "https://raw.githubusercontent.com/muerte0666/muertes-show-art/main/manifest.json",
-  "download": "https://github.com/muerte0666/muertes-show-art/releases/download/v14.0.3/muertes-show-art-14.0.3.zip"
+  "download": "https://github.com/muerte0666/muertes-show-art/releases/download/v14.0.4/muertes-show-art-14.0.4.zip"
 }

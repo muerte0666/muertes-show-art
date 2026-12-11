@@ -1,10 +1,10 @@
-# Muerte's Show Art v14.0.3
+# Muerte's Show Art v14.0.4
 
 One system-neutral Foundry VTT 14 module for token popouts, actor portraits, hover previews, and GM handouts. Designed for PF2e and SF2e tables.
 
 ## Installation
 
-Extract `muertes-show-art-14.0.3.zip` into your Foundry user-data `Data/modules` folder. Confirm `muertes-show-art/module.json` exists, restart Foundry, and enable Muerte's Show Art. Disable the two original modules to prevent duplicate previews and shortcut conflicts. For automatic updates, install using Foundry Setup → Add-on Modules → Install Module → Manifest URL: `https://raw.githubusercontent.com/muerte0666/muertes-show-art/main/manifest.json`. Existing ZIP installations need one reinstall using this manifest.
+Extract `muertes-show-art-14.0.4.zip` into your Foundry user-data `Data/modules` folder. Confirm `muertes-show-art/module.json` exists, restart Foundry, and enable Muerte's Show Art. Disable the two original modules to prevent duplicate previews and shortcut conflicts. For automatic updates, install using Foundry Setup → Add-on Modules → Install Module → Manifest URL: `https://raw.githubusercontent.com/muerte0666/muertes-show-art/main/manifest.json`. Existing ZIP installations need one reinstall using this manifest.
 
 ## Controls
 
@@ -44,6 +44,6 @@ Portrait/token shortcuts retain their explicit image choice; custom artwork affe
 
 ## Validation
 
-Run `node tools/verify.mjs` and `./tools/package-release.ps1 -Version 14.0.3` from the project root. Automated tests cover settings/control inventory, permissions, art selection, duplicate popouts, hover cancellation, and scene-scoped sharing. Live Foundry multiplayer/UI validation remains necessary; see `notes/RELEASE-14.0.3.md`.
+Run `node tools/verify.mjs` and `./tools/package-release.ps1 -Version 14.0.4` from the project root. Automated tests cover settings/control inventory, permissions, art selection, duplicate popouts, hover cancellation, and scene-scoped sharing. Live Foundry multiplayer/UI validation remains necessary; see `notes/RELEASE-14.0.4.md`.
 
 

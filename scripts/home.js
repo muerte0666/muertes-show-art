@@ -4,7 +4,7 @@ const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
 export class ShowArtHome extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "msa-home", classes: ["msa", "msa-home", "msa-splash-app"], tag: "section",
-    position: {width: 860, height: "auto"}, window: {title: "Muerte's Show Art v14.0.3", resizable: true}
+    position: {width: 860, height: "auto"}, window: {title: "Muerte's Show Art v14.0.4", resizable: true}
   };
   static PARTS = {main: {template: `modules/${ID}/templates/home.hbs`}};
   async _prepareContext() {
