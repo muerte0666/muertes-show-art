@@ -1,0 +1,22 @@
+<section class="msa-splashWindow"><div class="msa-splashPanel"><div class="msa-splashPanelInner">
+<header class="msa-homeHeader"><div><h2 class="msa-homeTitle"><i class="fa-solid fa-images"></i> Muerte's Show Art</h2><p class="msa-homeTagline">Token art, portraits, and hover handouts in one compact module.</p></div><div class="msa-homeBadges"><span><strong>MSA</strong> v{{version}}</span><span>PF2e / SF2e</span><span>Foundry 14</span></div></header>
+<div class="msa-homeGrid">
+<section class="msa-homeCard"><h3>How It Works</h3><p>Select or target tokens, then press an art shortcut. With neither selected nor targeted, the hovered token is used. Repeated image sources open once.</p><p>Hover over a token for a screen preview. Images and muted looping videos are supported.</p><p>Configure Controls maps every shortcut, the optional hover requirement, and the GM hover handout.</p></section>
+<section class="msa-homeCard"><h3>Your Controls</h3>{{#each bindings}}<p><strong>{{name}}:</strong> {{value}}</p>{{/each}}</section>
+<section class="msa-homeCard"><h3>Current Settings</h3><p><strong>Hover art:</strong> {{#if enabled}}On{{else}}Off{{/if}}</p><p><strong>Position:</strong> {{position}}</p><p><strong>Width:</strong> 1 / {{size}} of screen</p><p><strong>Delay:</strong> {{delay}} ms</p><div class="msa-homeButtons"><button type="button" class="msa-homeBtn" data-action="open-settings"><i class="fa-solid fa-gear"></i> Module Settings</button><button type="button" class="msa-homeBtn" data-action="open-controls"><i class="fa-solid fa-keyboard"></i> Configure Controls</button></div></section>
+<section class="msa-homeCard"><h3>Token &amp; GM Options</h3><p>Token Configuration → Appearance: hide artwork or pick a custom image/video for hover.</p><p>World settings choose actor permission, portrait/token/wildcard/unlinked artwork, and hover sharing duration.</p><p>GM hover handouts appear on the same scene and honor each user's hover enable setting. Local previews respect visibility and PF2e imprecise detection.</p><button type="button" class="msa-homeBtn" data-action="close-splash"><i class="fa-solid fa-xmark"></i> Close</button></section>        <section class="msa-homeCard msa-homeSpan2">
+          <h3>Created by Muerte</h3>
+          <div class="msa-homeAuthor">Professional GM &bull; PF2e Specialist &bull; Foundry Module Developer &bull; USMC Veteran</div>
+          <div class="msa-homeLinks">
+            <a class="msa-homePill" href="https://startplaying.games/gm/muerte" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-dice-d20"></i> StartPlaying Profile
+            </a>
+            <a class="msa-homePill" href="https://discord.gg/e3HCrdY5XN" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-discord"></i> Discord Community
+            </a>
+            <a class="msa-homePill" href="https://www.patreon.com/c/Muerte0666" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-patreon"></i> Join my Patreon
+            </a>
+          </div>
+        </section></div><footer class="msa-homeFooter">Home/Splash appears once per release for the GM unless the startup setting is enabled.</footer></div></div></section>
+

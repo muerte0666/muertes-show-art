@@ -1,0 +1,27 @@
+import {ID, showArt, registerKeys} from "./art.js";
+import {HoverArt} from "./hover.js";
+import {registerSettings} from "./settings.js";
+import {ShowArtHome, maybeShowHome} from "./home.js";
+import {tokenConfig} from "./token-config.js";
+
+const hover = new HoverArt();
+Hooks.once("init", () => { registerSettings(hover); registerKeys(hover); });
+Hooks.once("ready", () => {
+  game.msa = {openHome: () => new ShowArtHome().render({force: true}), showArt, hover};
+  game.socket.on(`module.${ID}`, message => hover.receive(message));
+  void maybeShowHome();
+  window.addEventListener("resize", () => hover.position());
+  window.addEventListener("blur", () => { hover.keyHeld = false; hover.clear(true); });
+  document.addEventListener("pointerdown", () => hover.clear());
+});
+Hooks.on("hoverToken", (token, hovered) => hover.enter(token, hovered));
+Hooks.on("canvasTearDown", () => hover.clear(true));
+Hooks.on("canvasPan", () => hover.position());
+Hooks.on("collapseSidebar", () => hover.position());
+Hooks.on("preUpdateToken", token => { if (token.id === hover.token?.id) hover.clear(true); });
+Hooks.on("deleteToken", token => { if (token.id === hover.token?.id) hover.clear(true); });
+Hooks.on("updateActor", actor => { if (actor.id === hover.token?.actor?.id) hover.clear(true); });
+Hooks.on("closeActorSheet", () => hover.clear());
+Hooks.on("closeSettingsConfig", () => hover.clear(true));
+Hooks.on("renderTokenConfig", tokenConfig);
+Hooks.on("renderTokenApplication", tokenConfig);

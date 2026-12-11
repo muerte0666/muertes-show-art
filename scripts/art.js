@@ -1,0 +1,73 @@
+export const ID = "muertes-show-art";
+export const setting = key => game.settings.get(ID, key);
+
+export function flag(token, key) {
+  // getFlag validates active module scopes. Read persisted legacy data directly
+  // so the original module can be disabled or uninstalled.
+  return token.document.getFlag(ID, key) ?? token.document.flags?.["image-hover"]?.[key];
+}
+
+export function canView(token) {
+  if (!token?.actor || flag(token, "hideArt")) return false;
+  if (game.user.isGM) return true;
+  return token.isVisible !== false && !token.document.hidden && !token.detectionFilter
+    && token.actor.testUserPermission(game.user, Number(setting("permissionOnHover")));
+}
+
+export function artwork(token, type = "hover") {
+  const portrait = token.actor?.img;
+  const texture = token.document.texture?.src;
+  if (type === "token") return texture;
+  if (type === "portrait") return portrait || texture;
+  const override = flag(token, "specificArt");
+  if (override && override !== "path/image.png") return override;
+  const mode = setting("artType");
+  if (mode === "token" || (mode === "wildcard" && token.actor?.prototypeToken?.randomImg)
+    || (mode === "linked" && !token.document.actorLink)
+    || !portrait || portrait === "icons/svg/mystery-man.svg") return texture;
+  return portrait;
+}
+
+export function chosenTokens() {
+  const tokens = [...(canvas.tokens?.controlled ?? []), ...(game.user.targets ?? [])];
+  if (!tokens.length && canvas.tokens?.hover) tokens.push(canvas.tokens.hover);
+  return [...new Map(tokens.map(token => [token.id, token])).values()];
+}
+
+export async function showArt(type, share = false) {
+  if (share && !game.user.isGM) return false;
+  const seen = new Set();
+  for (const token of chosenTokens()) {
+    if (!canView(token)) continue;
+    const src = artwork(token, type);
+    if (!src || seen.has(src)) continue;
+    seen.add(src);
+    const title = type === "portrait" ? token.actor?.name : token.name;
+    const popout = new foundry.applications.apps.ImagePopout({src, shareable: game.user.isGM, window: {title: title || "Artwork"}});
+    await popout.render({force: true});
+    if (share) popout.shareImage();
+  }
+  return seen.size > 0;
+}
+
+export function registerKeys(hover) {
+  for (const [key, name, letter, type, share] of [
+    ["tokenArt", "Open token art", "KeyI", "token", false],
+    ["portraitArt", "Open portrait art", "KeyO", "portrait", false],
+    ["shareTokenArt", "Show token art to everyone (GM)", "KeyK", "token", true],
+    ["sharePortraitArt", "Show portrait art to everyone (GM)", "KeyL", "portrait", true]
+  ]) game.keybindings.register(ID, key, {
+    name, hint: "Uses selected and targeted tokens; falls back to the hovered token. Remap in Configure Controls.",
+    editable: [{key: letter, modifiers: ["Shift"]}], restricted: share,
+    onDown: () => { void showArt(type, share); return true; }
+  });
+  game.keybindings.register(ID, "hoverRequirement", {
+    name: "Hold to show hover art", hint: "Leave unassigned for automatic hover art. When assigned, hold this key over a token.",
+    editable: [], onDown: () => { hover.keyHeld = true; hover.enter(canvas.tokens?.hover, true); return true; },
+    onUp: () => { hover.keyHeld = false; hover.clear(); return true; }
+  });
+  game.keybindings.register(ID, "shareHover", {
+    name: "Show hover art to everyone (GM)", hint: "Shows art to enabled clients on this scene for the configured duration.",
+    restricted: true, editable: [], onDown: () => { hover.share(); return true; }
+  });
+}

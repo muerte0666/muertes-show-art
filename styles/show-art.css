@@ -1,0 +1,218 @@
+:root {
+  --msa-orange: #ff7a00;
+  --msa-blue: #4db3ff;
+  --msa-text: rgba(238, 244, 255, .94);
+}
+
+.control-tool[data-tool="muertesTroopsFormUp"] {
+  color: #f0d8bd;
+}
+
+.msa-splash-app .window-content,
+.msa-home .window-content {
+  padding: 0;
+  overflow-y: auto;
+  background: rgba(22, 25, 36, .96);
+}
+
+#msa-home,
+#msa-home * {
+  box-sizing: border-box;
+}
+
+.msa-splashWindow {
+  min-height: 100%;
+  padding: 12px;
+  color: var(--msa-text);
+  background: rgba(20, 24, 35, .98);
+}
+
+.msa-splashPanel {
+  min-height: 100%;
+  padding: 10px;
+  border: 2px solid var(--msa-orange);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 0 18px rgba(255, 122, 0, .22);
+}
+
+.msa-splashPanelInner {
+  min-height: 100%;
+  padding: 16px;
+  border: 2px solid var(--msa-blue);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .12);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .24), 0 0 14px rgba(77, 179, 255, .16);
+}
+
+.msa-homeHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+
+.msa-homeTitle {
+  margin: 0;
+  color: rgba(248, 251, 255, .98);
+  font-size: 24px;
+}
+
+.msa-homeTitle i {
+  color: var(--msa-orange);
+  margin-right: 6px;
+}
+
+.msa-homeTagline {
+  margin: 4px 0 0;
+  opacity: .82;
+}
+
+.msa-homeBadges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.msa-homeBadges span {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.msa-homeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.msa-homeCard {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 9px;
+  background: rgba(0, 0, 0, .14);
+}
+
+.msa-homeCard h3 {
+  margin: 0 0 8px;
+  color: rgba(248, 251, 255, .98);
+  font-size: 15px;
+}
+
+.msa-homeCard p {
+  margin: 5px 0;
+}
+
+.msa-homeCard ul {
+  margin: 8px 0 0;
+  padding-left: 19px;
+}
+
+.msa-homeCard li {
+  margin: 4px 0;
+}
+
+.msa-homeSpan2 {
+  grid-column: 1 / -1;
+}
+
+.msa-homeButtons,
+.msa-homeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#msa-home .msa-homeBtn,
+.msa-homeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 8px;
+  color: var(--msa-text);
+  background: rgba(255, 255, 255, .06);
+}
+
+#msa-home .msa-homeBtn:hover,
+#msa-home .msa-homeBtn:focus-visible {
+  border-color: rgba(77, 179, 255, .82);
+  color: #bfe4ff;
+  background: rgba(77, 179, 255, .14);
+  box-shadow: 0 0 12px rgba(77, 179, 255, .22);
+  outline: none;
+}
+
+.msa-homeAuthor {
+  opacity: .82;
+}
+
+#msa-home .msa-homePill,
+.msa-homePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 122, 0, .9);
+  border-radius: 999px;
+  color: #ff9b2f;
+  text-decoration: none;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, .18);
+}
+
+#msa-home .msa-homePill:hover,
+#msa-home .msa-homePill:focus-visible {
+  border-color: rgba(77, 179, 255, .82);
+  color: #bfe4ff;
+  background: rgba(77, 179, 255, .14);
+  box-shadow: 0 0 12px rgba(77, 179, 255, .22);
+  outline: none;
+}
+
+.msa-homeFooter {
+  margin-top: 12px;
+  text-align: center;
+  opacity: .76;
+  font-size: 12px;
+}
+
+.msa-settingsLauncher {
+  padding: 12px;
+}
+
+.msa-settingsLauncher p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .msa-homeHeader {
+    flex-direction: column;
+  }
+
+  .msa-homeBadges {
+    justify-content: flex-start;
+  }
+
+  .msa-homeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .msa-homeSpan2 {
+    grid-column: auto;
+  }
+}
+
+.msa-hover {position:fixed;z-index:70;pointer-events:none;line-height:0;}
+.msa-hover img,.msa-hover video {width:100%;height:auto;max-height:calc(100vh - 24px);object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.65));}
+.msa-token-settings {border:1px solid #ff7a00;border-radius:8px;padding:10px;}
+.msa-token-settings legend {color:#ff7a00;}
