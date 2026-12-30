@@ -85,6 +85,15 @@ test('a GM handout reaches players, and only from the GM', () => {
 });
 test('users who switched hover art off get no handout', () => { settings.userEnableModule = false; const h = new HoverArt(); scene({ hover: creature('g') }); h.receive({ userId: 'gm', sceneId: 's', tokenId: 'g' }); assert.equal(h.element, null); });
 
+test('a player who points at an NPC sees the NPC, not the own selected character', async () => { game.user = ann; scene({ selected: [creature('hero')], hover: creature('goblin') }); assert.deepEqual(await shown(), ['goblin']); });
+test('a player who targeted an NPC sees the NPC, not the own selected character', async () => { game.user = ann; scene({ selected: [creature('hero')], targets: [creature('goblin')] }); assert.deepEqual(await shown(), ['goblin']); });
+test('the GM shares the NPC under the mouse while a character is selected', async () => { scene({ selected: [creature('hero')], hover: creature('goblin') }); await shown('portrait', true); assert.deepEqual(shared.map(s => s.src), ['goblin.png']); });
+test('the GM shares the selected NPC, not the character it still targets', async () => { scene({ selected: [creature('goblin')], targets: [creature('hero')] }); await shown('portrait', true); assert.deepEqual(shared.map(s => s.src), ['goblin.png']); });
+test('pointing at one of several selected or targeted tokens shows the whole group', async () => {
+  const [a, b, hero] = ['a', 'b', 'hero'].map(id => creature(id)); scene({ selected: [a, b], hover: b }); assert.deepEqual(await shown(), ['a', 'b']);
+  opened.length = 0; game.user = ann; scene({ selected: [hero], targets: [a, b], hover: a }); assert.deepEqual(await shown(), ['a', 'b']); });
+test('hidden art under the mouse does not fall back to the selected character', async () => { game.user = ann; scene({ selected: [creature('hero')], hover: creature('goblin', { flags: { hideArt: true } }) }); assert.deepEqual(await shown(), []); });
+
 const handout = t => { scene({ hover: t }); hover.receive({ userId: 'gm', sceneId: 's', tokenId: t.id }); assert.ok(hover.element); };
 test('a handout stays when the creature takes damage, the window loses focus or settings are closed', () => {
   const t = creature('g'); handout(t);

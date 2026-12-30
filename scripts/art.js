@@ -40,10 +40,15 @@ export function publicTitle(token) {
   return hides && !token.document.playersCanSeeName ? "Artwork" : token.name || "Artwork";
 }
 
+// One's own token is selected nearly all the time and targets stay from the last attack, so neither may
+// push aside what the user points at. Players mean their target, the GM means the selected token.
 export function chosenTokens() {
-  const tokens = [...(canvas.tokens?.controlled ?? []), ...(game.user.targets ?? [])];
-  if (!tokens.length && canvas.tokens?.hover) tokens.push(canvas.tokens.hover);
-  return [...new Map(tokens.map(token => [token.id, token])).values()];
+  const selected = [...(canvas.tokens?.controlled ?? [])];
+  const targets = [...(game.user.targets ?? [])];
+  const hovered = canvas.tokens?.hover;
+  if (hovered) return [selected, targets].find(group => group.length > 1 && group.includes(hovered)) ?? [hovered];
+  const [first, second] = game.user.isGM ? [selected, targets] : [targets, selected];
+  return first.length ? first : second;
 }
 
 export async function showArt(type, share = false) {
@@ -69,7 +74,7 @@ export function registerKeys(hover) {
     ["shareTokenArt", "Show token art to everyone (GM)", "KeyK", "token", true],
     ["sharePortraitArt", "Show portrait art to everyone (GM)", "KeyL", "portrait", true]
   ]) game.keybindings.register(ID, key, {
-    name, hint: "Uses selected and targeted tokens; falls back to the hovered token. Remap in Configure Controls.",
+    name, hint: "Uses the token under the mouse. Otherwise players see their target and the GM the selected tokens. Remap in Configure Controls.",
     editable: [{key: letter, modifiers: ["Shift"]}], restricted: share,
     onDown: () => { void showArt(type, share); return true; }
   });

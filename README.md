@@ -16,7 +16,7 @@ Enable the module under **Manage Modules**. Use Foundry's package update control
 
 ## Controls
 
-Select and/or target tokens. With neither, the hovered token is used. Duplicate tokens and duplicate image sources are collapsed.
+Point at a token and press a shortcut. With no token under the mouse, players see their target, or their selected token without one; the GM sees the selected tokens, or the targets without any. Point at one of several selected or targeted tokens to use the whole group. Duplicate tokens and duplicate image sources are collapsed.
 
 | Action | Default | Access |
 | --- | --- | --- |
