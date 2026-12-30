@@ -36,6 +36,12 @@ test('the GM still sees the actor name', async () => { token(); await showArt('p
 test('players cannot share', async () => { game.user = ann; token(); assert.equal(await showArt('portrait', true), false); assert.equal(shared.length, 0); });
 test('hidden tokens and hidden art stay closed to players', () => { game.user = ann; assert.equal(canView(token({ doc: { hidden: true } })), false); assert.equal(canView(token({ flags: { hideArt: true } })), false); assert.equal(canView(token()), true); });
 
+test('art disappears for a player when the GM hides or moves the token', async () => {
+  game.user = ann; const t = token(); run('hoverToken', t, true); await wait(5);
+  const box = document.createElement; let last; document.createElement = tag => { const e = box(); if (tag === 'div') last = e; return e; };
+  run('hoverToken', t, false); run('hoverToken', t, true); await wait(5); assert.ok(last && !last.gone);
+  run('updateToken', t.document, { hidden: true }); document.createElement = box; assert.ok(last.gone);
+});
 test('a shared picture stays for the set time even if the token moves', async () => {
   const h = new HoverArt(); const t = token(); h.receive({ userId: 'gm', sceneId: 's', tokenId: 't' }); h.clear(); assert.ok(h.element);
   await wait(80); assert.equal(h.element, null);
