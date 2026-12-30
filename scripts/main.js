@@ -21,7 +21,10 @@ Hooks.on("collapseSidebar", () => hover.position());
 // preUpdateToken only runs for the user who makes the change, updateToken runs for everybody.
 Hooks.on("updateToken", token => { if (token.id === hover.token?.id) hover.clear(); });
 Hooks.on("deleteToken", token => { if (token.id === hover.token?.id) hover.clear(true); });
-Hooks.on("updateActor", actor => { if (actor.id === hover.token?.actor?.id) hover.clear(); });
+// Damage and conditions also land here. Only the picture and the permissions matter for the art.
+Hooks.on("updateActor", (actor, changes) => {
+  if (actor.id === hover.token?.actor?.id && ("img" in changes || "ownership" in changes)) hover.clear();
+});
 Hooks.on("closeActorSheet", () => hover.clear());
 Hooks.on("closeSettingsConfig", () => hover.clear());
 Hooks.on("renderTokenConfig", tokenConfig);

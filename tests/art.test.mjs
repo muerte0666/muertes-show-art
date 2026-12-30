@@ -93,5 +93,7 @@ test('a handout stays when the creature takes damage, the window loses focus or 
 });
 test('a handout ends when the scene is left', () => { handout(creature('g')); run('canvasTearDown'); assert.equal(hover.element, null); });
 
+test('hover art stays when a creature changes in ways that do not touch its art', async () => {
+  const t = creature('g'), h = await hovering(t); assert.ok(h.element); run('updateActor', t.actor, { system: { attributes: { hp: { value: 3 } } } }); assert.ok(h.element); });
 test('hover art closes when the picture or the permissions change', async () => {
   for (const change of [{ img: 'new.png' }, { ownership: { ann: 0 } }]) { const t = creature('g'), h = await hovering(t); run('updateActor', t.actor, change); assert.equal(h.element, null); } });
