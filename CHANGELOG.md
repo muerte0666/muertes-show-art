@@ -1,5 +1,12 @@
 # Changelog
 
+## 14.1.1
+
+Thanks to Umek for contributing this change.
+
+- Use the token under the mouse first for the four art shortcuts, even when other tokens are selected or targeted. Point at one of several selected or targeted tokens to open the whole group.
+- Without a token under the mouse, show players their target before their own selected token, and show the GM the selected tokens before targets. Selected and targeted tokens no longer open together.
+
 ## 14.1.0
 
 Thanks to Umek for reviewing Show Art and contributing fixes and test coverage.
