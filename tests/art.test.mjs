@@ -28,6 +28,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const run = (k, ...a) => (hooks[k] ?? []).forEach(f => f(...a));
 beforeEach(() => { game.user = gm; hideNames = true; for (const a of [shared, opened, emitted]) a.length = 0; for (const k of Object.keys(settings)) delete settings[k]; hover.clear(true); for (const u of users) u.targets = new Set(); layer.controlled = []; layer.hover = null; });
 
+test('sharing art does not reveal a hidden name', async () => { token(); for (const t of ['portrait', 'token']) await showArt(t, true); assert.deepEqual(shared.map(s => s.title), ['Artwork', 'Artwork']); });
+test('sharing never reveals the name of the actor behind the token', async () => { token({ doc: { playersCanSeeName: true } }); await showArt('portrait', true); assert.equal(shared[0].title, 'Hooded Stranger'); });
+test('names are shared when pf2e shows them to everybody', async () => { hideNames = false; token(); await showArt('portrait', true); assert.equal(shared[0].title, 'Hooded Stranger'); });
+test('a player who opens art does not see a hidden name', async () => { game.user = ann; token(); await showArt('portrait'); assert.deepEqual(opened, ['Artwork']); });
 test('the GM still sees the actor name', async () => { token(); await showArt('portrait'); assert.deepEqual(opened, ['Vampire Lord']); });
 test('players cannot share', async () => { game.user = ann; token(); assert.equal(await showArt('portrait', true), false); assert.equal(shared.length, 0); });
 test('hidden tokens and hidden art stay closed to players', () => { game.user = ann; assert.equal(canView(token({ doc: { hidden: true } })), false); assert.equal(canView(token({ flags: { hideArt: true } })), false); assert.equal(canView(token()), true); });

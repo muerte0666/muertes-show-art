@@ -28,6 +28,13 @@ export function artwork(token, type = "hover") {
   return portrait;
 }
 
+// The title players may see. The actor's name can differ from the token's and give a disguise away.
+export function publicTitle(token) {
+  const hides = game.settings.settings.has("pf2e.metagame_tokenSetsNameVisibility")
+    && game.settings.get("pf2e", "metagame_tokenSetsNameVisibility");
+  return hides && !token.document.playersCanSeeName ? "Artwork" : token.name || "Artwork";
+}
+
 export function chosenTokens() {
   const tokens = [...(canvas.tokens?.controlled ?? []), ...(game.user.targets ?? [])];
   if (!tokens.length && canvas.tokens?.hover) tokens.push(canvas.tokens.hover);
@@ -42,8 +49,8 @@ export async function showArt(type, share = false) {
     const src = artwork(token, type);
     if (!src || seen.has(src)) continue;
     seen.add(src);
-    const title = type === "portrait" ? token.actor?.name : token.name;
-    const popout = new foundry.applications.apps.ImagePopout({src, shareable: game.user.isGM, window: {title: title || "Artwork"}});
+    const title = game.user.isGM && !share ? (type === "portrait" ? token.actor?.name : token.name) : publicTitle(token);
+    const popout = new foundry.applications.apps.ImagePopout({src, shareable: game.user.isGM && title === publicTitle(token), window: {title: title || "Artwork"}});
     await popout.render({force: true});
     if (share) popout.shareImage();
   }
