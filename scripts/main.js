@@ -11,7 +11,7 @@ Hooks.once("ready", () => {
   game.socket.on(`module.${ID}`, message => hover.receive(message));
   void maybeShowHome();
   window.addEventListener("resize", () => hover.position());
-  window.addEventListener("blur", () => { hover.keyHeld = false; hover.clear(true); });
+  window.addEventListener("blur", () => { hover.keyHeld = false; hover.clear(); });
   document.addEventListener("pointerdown", () => hover.clear());
 });
 Hooks.on("hoverToken", (token, hovered) => hover.enter(token, hovered));
@@ -21,8 +21,8 @@ Hooks.on("collapseSidebar", () => hover.position());
 // preUpdateToken only runs for the user who makes the change, updateToken runs for everybody.
 Hooks.on("updateToken", token => { if (token.id === hover.token?.id) hover.clear(); });
 Hooks.on("deleteToken", token => { if (token.id === hover.token?.id) hover.clear(true); });
-Hooks.on("updateActor", actor => { if (actor.id === hover.token?.actor?.id) hover.clear(true); });
+Hooks.on("updateActor", actor => { if (actor.id === hover.token?.actor?.id) hover.clear(); });
 Hooks.on("closeActorSheet", () => hover.clear());
-Hooks.on("closeSettingsConfig", () => hover.clear(true));
+Hooks.on("closeSettingsConfig", () => hover.clear());
 Hooks.on("renderTokenConfig", tokenConfig);
 Hooks.on("renderTokenApplication", tokenConfig);

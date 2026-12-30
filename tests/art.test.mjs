@@ -86,6 +86,11 @@ test('a GM handout reaches players, and only from the GM', () => {
 test('users who switched hover art off get no handout', () => { settings.userEnableModule = false; const h = new HoverArt(); scene({ hover: creature('g') }); h.receive({ userId: 'gm', sceneId: 's', tokenId: 'g' }); assert.equal(h.element, null); });
 
 const handout = t => { scene({ hover: t }); hover.receive({ userId: 'gm', sceneId: 's', tokenId: t.id }); assert.ok(hover.element); };
+test('a handout stays when the creature takes damage, the window loses focus or settings are closed', () => {
+  const t = creature('g'); handout(t);
+  run('updateActor', t.actor, { system: {} }); assert.ok(hover.element, 'actor update');
+  onWindow.blur(); assert.ok(hover.element, 'window left'); run('closeSettingsConfig'); assert.ok(hover.element, 'settings closed');
+});
 test('a handout ends when the scene is left', () => { handout(creature('g')); run('canvasTearDown'); assert.equal(hover.element, null); });
 
 test('hover art closes when the picture or the permissions change', async () => {
