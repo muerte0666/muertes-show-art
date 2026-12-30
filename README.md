@@ -1,6 +1,6 @@
 # Muerte's Show Art
 
-**Current release 14.0.4** · [Module profile](https://www.muertesrpg.com/foundry/modules/muertes-show-art)
+**Current release 14.1.0** · [Module profile](https://www.muertesrpg.com/foundry/modules/muertes-show-art)
 
 Open token and portrait art, show hover previews, and share artwork with your players. Requires Foundry VTT v14.
 
@@ -12,7 +12,7 @@ In Foundry Setup, open **Add-on Modules → Install Module** and paste this publ
 https://raw.githubusercontent.com/muerte0666/muertes-show-art/main/manifest.json
 ```
 
-Enable the module under **Manage Modules**. Use Foundry's package update control for manifest installs. For a manual install, get the [release ZIP](https://github.com/muerte0666/muertes-show-art/releases/download/v14.0.4/muertes-show-art-14.0.4.zip).
+Enable the module under **Manage Modules**. Use Foundry's package update control for manifest installs. For a manual install, get the [release ZIP](https://github.com/muerte0666/muertes-show-art/releases/download/v14.1.0/muertes-show-art-14.1.0.zip).
 
 ## Controls
 
@@ -52,6 +52,6 @@ Portrait/token shortcuts retain their explicit image choice; custom artwork affe
 
 ## Validation
 
-Run `node tools/verify.mjs` and `./tools/package-release.ps1 -Version 14.0.4` from the project root. Automated tests cover settings/control inventory, permissions, art selection, duplicate popouts, hover cancellation, and scene-scoped sharing. Live Foundry multiplayer/UI validation remains necessary; see `notes/RELEASE-14.0.4.md`.
+Run `node tools/verify.mjs` and `./tools/package-release.ps1 -Version 14.1.0` from the project root. Automated tests cover settings/control inventory, permissions, art selection, duplicate popouts, hover cancellation, and scene-scoped sharing. Live Foundry multiplayer/UI validation remains necessary; see `notes/RELEASE-14.1.0.md`.
 
 [Changelog](CHANGELOG.md)

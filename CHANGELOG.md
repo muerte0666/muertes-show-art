@@ -1,5 +1,18 @@
 # Changelog
 
+## 14.1.0
+
+Thanks to Umek for reviewing Show Art and contributing fixes and test coverage.
+
+- Keep the actor name of a disguised creature out of artwork titles that players see. Shared artwork uses the token name, or "Artwork" when PF2e hides the name.
+- Close hover art for players when the GM hides, moves, or changes the token.
+- Keep GM hover handouts open for their full duration when the creature takes damage, the window loses focus, or settings close.
+- Keep hover art open when a creature takes damage or gains a condition. Close it when the picture or permissions change.
+- Show token art on hover for creatures that still have the default portrait of the game system.
+- Open the controls window from **Configure Controls** on Home.
+- Accept GM hover handouts only when Foundry confirms that a GM sent them.
+- Stop recalculating the hover art position while the map moves.
+
 ## 14.0.4 — 2026-12-11
 
 - Corrected historical changelog version labels and character encoding.
