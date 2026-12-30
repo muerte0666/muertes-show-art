@@ -107,3 +107,13 @@ test('a creature without a portrait shows its token art, also with the default i
 test('moving the map does not lay out the picture again', async () => {
   const h = await hovering(creature('g')); let reads = 0; const get = document.getElementById; document.getElementById = () => { reads++; return null; };
   for (let i = 0; i < 50; i++) run('canvasPan'); document.getElementById = get; assert.ok(h.element); assert.equal(reads, 0); });
+
+test('the Configure Controls button on Home opens the controls, not the module settings', async () => {
+  const { ShowArtHome } = await import('../scripts/home.js'); const rendered = [], clicks = {};
+  foundry.applications.sidebar = { apps: { ControlsConfig: class { render() { rendered.push('controls'); } } } };
+  game.settings.sheet = { render: () => rendered.push('settings') }; globalThis.ui = { notifications: { info() {} } };
+  Object.getPrototypeOf(ShowArtHome.prototype)._onRender = () => {};
+  const home = new ShowArtHome(); home.element = { querySelector: s => ({ addEventListener: (_, f) => { clicks[s] = f; } }) };
+  home._onRender({}, {}); clicks['[data-action="open-controls"]'](); clicks['[data-action="open-settings"]']();
+  assert.deepEqual(rendered, ['controls', 'settings']);
+});

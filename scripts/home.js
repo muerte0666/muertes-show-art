@@ -18,8 +18,8 @@ export class ShowArtHome extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     this.element.querySelector('[data-action="open-settings"]')?.addEventListener("click", () => game.settings.sheet.render({force: true}));
     this.element.querySelector('[data-action="open-controls"]')?.addEventListener("click", () => {
-      game.settings.sheet.render({force: true});
-      ui.notifications.info("Use Configure Controls and select Muerte's Show Art to remap all six actions.");
+      new foundry.applications.sidebar.apps.ControlsConfig().render({force: true});
+      ui.notifications.info("Select Muerte's Show Art to remap all six actions.");
     });
     this.element.querySelector('[data-action="close-splash"]')?.addEventListener("click", () => this.close());
   }
