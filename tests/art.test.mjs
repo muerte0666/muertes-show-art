@@ -97,3 +97,9 @@ test('hover art stays when a creature changes in ways that do not touch its art'
   const t = creature('g'), h = await hovering(t); assert.ok(h.element); run('updateActor', t.actor, { system: { attributes: { hp: { value: 3 } } } }); assert.ok(h.element); });
 test('hover art closes when the picture or the permissions change', async () => {
   for (const change of [{ img: 'new.png' }, { ownership: { ann: 0 } }]) { const t = creature('g'), h = await hovering(t); run('updateActor', t.actor, change); assert.equal(h.element, null); } });
+
+test('a creature without a portrait shows its token art, also with the default icon of pf2e', () => {
+  const Actor = class { static getDefaultArtwork(source) { return { img: `systems/pf2e/icons/default-icons/${source.type}.svg` }; } };
+  const npc = img => { const t = creature('g'); t.actor = Object.assign(new Actor(), t.actor, { img, _source: { type: 'npc' } }); return t; };
+  assert.equal(artwork(npc('icons/svg/mystery-man.svg')), 'g-token.png'); assert.equal(artwork(npc('systems/pf2e/icons/default-icons/npc.svg')), 'g-token.png'); assert.equal(artwork(npc('drawn.png')), 'drawn.png');
+});

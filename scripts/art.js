@@ -14,6 +14,11 @@ export function canView(token) {
     && token.actor.testUserPermission(game.user, Number(setting("permissionOnHover")));
 }
 
+// The system has default icons of its own, such as default-icons/npc.svg in pf2e.
+function isDefaultIcon(actor) {
+  return actor.img === "icons/svg/mystery-man.svg" || actor.img === actor.constructor.getDefaultArtwork?.(actor._source)?.img;
+}
+
 export function artwork(token, type = "hover") {
   const portrait = token.actor?.img;
   const texture = token.document.texture?.src;
@@ -24,7 +29,7 @@ export function artwork(token, type = "hover") {
   const mode = setting("artType");
   if (mode === "token" || (mode === "wildcard" && token.actor?.prototypeToken?.randomImg)
     || (mode === "linked" && !token.document.actorLink)
-    || !portrait || portrait === "icons/svg/mystery-man.svg") return texture;
+    || !portrait || isDefaultIcon(token.actor)) return texture;
   return portrait;
 }
 
