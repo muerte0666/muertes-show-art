@@ -8,7 +8,8 @@ const hover = new HoverArt();
 Hooks.once("init", () => { registerSettings(hover); registerKeys(hover); });
 Hooks.once("ready", () => {
   game.msa = {openHome: () => new ShowArtHome().render({force: true}), showArt, hover};
-  game.socket.on(`module.${ID}`, message => hover.receive(message));
+  // Foundry names the sender. The user id inside the message could be anyone's.
+  game.socket.on(`module.${ID}`, (message, senderId) => hover.receive({...message, userId: senderId}));
   void maybeShowHome();
   window.addEventListener("resize", () => hover.position());
   window.addEventListener("blur", () => { hover.keyHeld = false; hover.clear(); });

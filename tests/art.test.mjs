@@ -117,3 +117,8 @@ test('the Configure Controls button on Home opens the controls, not the module s
   home._onRender({}, {}); clicks['[data-action="open-controls"]'](); clicks['[data-action="open-settings"]']();
   assert.deepEqual(rendered, ['controls', 'settings']);
 });
+
+test('a player cannot fake a handout in the name of the GM', () => {
+  scene({ hover: creature('g') }); const message = { userId: 'gm', sceneId: 's', tokenId: 'g' };
+  onSocket(message, 'ann'); assert.equal(hover.element, null); onSocket(message, 'gm'); assert.ok(hover.element);
+});
