@@ -103,3 +103,7 @@ test('a creature without a portrait shows its token art, also with the default i
   const npc = img => { const t = creature('g'); t.actor = Object.assign(new Actor(), t.actor, { img, _source: { type: 'npc' } }); return t; };
   assert.equal(artwork(npc('icons/svg/mystery-man.svg')), 'g-token.png'); assert.equal(artwork(npc('systems/pf2e/icons/default-icons/npc.svg')), 'g-token.png'); assert.equal(artwork(npc('drawn.png')), 'drawn.png');
 });
+
+test('moving the map does not lay out the picture again', async () => {
+  const h = await hovering(creature('g')); let reads = 0; const get = document.getElementById; document.getElementById = () => { reads++; return null; };
+  for (let i = 0; i < 50; i++) run('canvasPan'); document.getElementById = get; assert.ok(h.element); assert.equal(reads, 0); });

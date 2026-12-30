@@ -16,7 +16,6 @@ Hooks.once("ready", () => {
 });
 Hooks.on("hoverToken", (token, hovered) => hover.enter(token, hovered));
 Hooks.on("canvasTearDown", () => hover.clear(true));
-Hooks.on("canvasPan", () => hover.position());
 Hooks.on("collapseSidebar", () => hover.position());
 // preUpdateToken only runs for the user who makes the change, updateToken runs for everybody.
 Hooks.on("updateToken", token => { if (token.id === hover.token?.id) hover.clear(); });
